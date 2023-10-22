@@ -1,5 +1,9 @@
 library share;
 
+export 'src/generated/server_state.pb.dart';
+export 'src/generated/server_state.pbenum.dart';
+export 'src/generated/server_state.pbjson.dart';
+
 export 'src/generated/todo.pb.dart';
 export 'src/generated/todo.pbenum.dart';
 export 'src/generated/todo.pbgrpc.dart';
