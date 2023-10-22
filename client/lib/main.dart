@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:dart_helpers/dart_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:share/share.dart';
 
@@ -25,7 +26,7 @@ class _MainAppState extends State<MainApp> {
     super.initState();
 
     channel = ClientChannel(
-      'localhost',
+      localHost,
       port: 8080,
       options: const ChannelOptions(
         credentials: ChannelCredentials.insecure(),
