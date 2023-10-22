@@ -15,3 +15,5 @@ class Live extends BaseLive<State> {
     return todo;
   }
 }
+
+final live = Live(State());
