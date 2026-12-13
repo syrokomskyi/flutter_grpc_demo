@@ -8,7 +8,7 @@ environment:
 
 dependencies:
   dart_helpers:
-    path: ../../dart-helpers
+    path: ../../dart_helpers
     #git: https://github.com/signmotion/dart_helpers
 
   flutter:
