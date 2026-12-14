@@ -1,4 +1,4 @@
-library share;
+library;
 
 export 'src/generated/server_state.pb.dart';
 export 'src/generated/server_state.pbenum.dart';
