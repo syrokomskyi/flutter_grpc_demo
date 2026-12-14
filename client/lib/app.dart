@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:dart_helpers/dart_helpers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:share/share.dart';
 
 class App extends StatefulWidget {
