@@ -9,8 +9,7 @@
 .dart_tool/
 .packages
 build/
-# If you're building an application, you may want to check-in your pubspec.lock
-pubspec.lock
+# Application pubspec.lock files are tracked for reproducible demo dependency resolution.
 
 # Directory created by dartdoc
 # If you don't generate documentation locally you can remove this line.
@@ -91,7 +90,7 @@ doc/api/
 *.class
 
 # Generated files
-bin/
+/bin/
 gen/
 out/
 

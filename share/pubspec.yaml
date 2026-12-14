@@ -1,7 +1,7 @@
 name: share
-description: A starting point for Dart libraries or applications.
+description: Shared protobuf contracts and generated gRPC types for the Flutter gRPC demo.
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+publish_to: none
 
 environment:
   sdk: ">=3.0.6 <4.0.0"

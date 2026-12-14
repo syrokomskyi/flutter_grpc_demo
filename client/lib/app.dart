@@ -1,35 +1,64 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:dart_helpers/dart_helpers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share/share.dart';
 
+/// Fetches one todo for a request.
+typedef TodoFetcher = Future<Todo> Function(GetTodoByIdRequest request);
+
 class App extends StatefulWidget {
-  const App({super.key});
+  const App({
+    super.key,
+    this.fetchTodo,
+  });
+
+  /// Optional RPC seam used by tests. Production creates the gRPC stub.
+  final TodoFetcher? fetchTodo;
 
   @override
   State<App> createState() => _AppState();
 }
 
 class _AppState extends State<App> {
-  late final ClientChannel channel;
-  late final TodoServiceClient stub;
+  ClientChannel? channel;
+  late final TodoFetcher fetchTodo;
 
   Todo? todo;
+  var hasError = false;
 
   @override
   void initState() {
     super.initState();
 
-    channel = ClientChannel(
+    final injectedFetchTodo = widget.fetchTodo;
+    if (injectedFetchTodo != null) {
+      fetchTodo = injectedFetchTodo;
+      return;
+    }
+
+    final productionChannel = ClientChannel(
       localHost,
       port: 8080,
       options: const ChannelOptions(
         credentials: ChannelCredentials.insecure(),
       ),
     );
+    channel = productionChannel;
 
-    stub = TodoServiceClient(channel);
+    final stub = TodoServiceClient(productionChannel);
+    fetchTodo = (request) => stub.getTodo(request);
+  }
+
+  @override
+  void dispose() {
+    final productionChannel = channel;
+    if (productionChannel != null) {
+      unawaited(productionChannel.shutdown());
+    }
+
+    super.dispose();
   }
 
   @override
@@ -42,6 +71,8 @@ class _AppState extends State<App> {
             children: <Widget>[
               if (todo != null)
                 Text('#${todo!.id} `${todo!.title}` ${todo!.completed}')
+              else if (hasError)
+                const Text('Todo service is unavailable.')
               else
                 const Text('Get your Todo!'),
               FloatingActionButton(
@@ -57,9 +88,25 @@ class _AppState extends State<App> {
 
   void getTodo() async {
     final id = Random().nextInt(100);
-    final r = await stub.getTodo(GetTodoByIdRequest(id: id));
-    setState(() {
-      todo = r;
-    });
+    try {
+      final r = await fetchTodo(GetTodoByIdRequest(id: id));
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        todo = r;
+        hasError = false;
+      });
+    } catch (_) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        todo = null;
+        hasError = true;
+      });
+    }
   }
 }
