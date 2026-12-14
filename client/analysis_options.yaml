@@ -6,7 +6,13 @@ analyzer:
     strict-inference: true
     strict-raw-types: true
 
-  exclude: [build/**, lib/**.g.dart, lib/src/generated/**]
+  exclude:
+    - build/**
+    - lib/**.g.dart
+    - lib/src/generated/**
+    - android/**
+    - ios/**
+    - windows/**
 
 linter:
   rules:

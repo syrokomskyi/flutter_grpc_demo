@@ -1,49 +1,60 @@
+// This is a generated file - do not edit.
 //
-//  Generated code. Do not modify.
-//  source: server_state.proto
-//
-// @dart = 2.12
+// Generated from server_state.proto.
+
+// @dart = 3.3
 
 // ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
 
 import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
+
 class ServerState extends $pb.GeneratedMessage {
-  factory ServerState() => create();
-  ServerState._() : super();
-  factory ServerState.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
-  factory ServerState.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+  factory ServerState() => ServerState._();
 
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ServerState', createEmptyInstance: create)
-    ..hasRequiredFields = false
-  ;
+  ServerState._();
 
-  @$core.Deprecated(
-  'Using this can add significant overhead to your binary. '
-  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
-  'Will be removed in next major version')
-  ServerState clone() => ServerState()..mergeFromMessage(this);
-  @$core.Deprecated(
-  'Using this can add significant overhead to your binary. '
-  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
-  'Will be removed in next major version')
-  ServerState copyWith(void Function(ServerState) updates) => super.copyWith((message) => updates(message as ServerState)) as ServerState;
+  factory ServerState.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ServerState()..mergeFromBuffer(data, registry);
+  factory ServerState.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ServerState()..mergeFromJson(json, registry);
 
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ServerState',
+      createEmptyInstance: ServerState.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ServerState clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ServerState copyWith(void Function(ServerState) updates) =>
+      super.copyWith((message) => updates(message as ServerState))
+          as ServerState;
+
+  @$core.override
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ServerState() / ServerState.new instead')
   static ServerState create() => ServerState._();
-  ServerState createEmptyInstance() => create();
-  static $pb.PbList<ServerState> createRepeated() => $pb.PbList<ServerState>();
+  static $pb.GeneratedMessage $_createMessage() => ServerState._();
+  @$core.override
+  ServerState createEmptyInstance() => ServerState._();
   @$core.pragma('dart2js:noInline')
-  static ServerState getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ServerState>(create);
+  static ServerState getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ServerState>(
+          ServerState.$_createMessage);
   static ServerState? _defaultInstance;
 }
 
-
-const _omitMessageNames = $core.bool.fromEnvironment('protobuf.omit_message_names');
+const $core.bool _omitMessageNames =
+    $core.bool.fromEnvironment('protobuf.omit_message_names');

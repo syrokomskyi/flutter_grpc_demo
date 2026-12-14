@@ -3,7 +3,7 @@ import 'package:share/share.dart';
 
 import 'todo_service.dart';
 
-class Server extends BaseServer<Server> {
+class Server extends BaseServer {
   Server()
       : super(
           name: 'Demo',
