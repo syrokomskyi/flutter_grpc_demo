@@ -14,13 +14,12 @@ void main() {
   });
 
   testWidgets('shows a fetched todo', (tester) async {
-    await tester.pumpWidget(App(
-      fetchTodo: (request) async => Todo(
-        id: request.id,
-        title: 'From test',
-        completed: true,
+    await tester.pumpWidget(
+      App(
+        fetchTodo: (request) async =>
+            Todo(id: request.id, title: 'From test', completed: true),
       ),
-    ));
+    );
 
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
@@ -29,11 +28,12 @@ void main() {
     expect(find.text('Get your Todo!'), findsNothing);
   });
 
-  testWidgets('shows a deliberate error state when the rpc fails',
-      (tester) async {
-    await tester.pumpWidget(App(
-      fetchTodo: (request) async => throw StateError('offline'),
-    ));
+  testWidgets('shows a deliberate error state when the rpc fails', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      App(fetchTodo: (request) async => throw StateError('offline')),
+    );
 
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();

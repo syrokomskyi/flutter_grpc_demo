@@ -6,12 +6,7 @@ class State extends BaseState {
 
   final ServerState state;
 
-  State copyWith({
-    ServerState? state,
-  }) =>
-      State(
-        state: state ?? this.state,
-      );
+  State copyWith({ServerState? state}) => State(state: state ?? this.state);
 
   @override
   List<Object?> get props => [...super.props, state];

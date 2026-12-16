@@ -5,10 +5,10 @@ import 'todo_service.dart';
 
 class Server extends BaseServer {
   Server()
-      : super(
-          name: 'Demo',
-          type: const ServerType(name: 'GRPC', symbol: '🕸️'),
-        );
+    : super(
+        name: 'Demo',
+        type: const ServerType(name: 'GRPC', symbol: '🕸️'),
+      );
 
   @override
   List<Service> get services => [TodoService()];

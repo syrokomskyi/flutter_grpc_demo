@@ -17,9 +17,7 @@ Future<void> main(List<String> arguments) async {
 Future<share.Server> runWithDirectService({int? listenPort}) async {
   stdout.writeln('Starting server with direct service...');
 
-  final server = share.Server.create(services: [
-    direct_service.TodoService(),
-  ]);
+  final server = share.Server.create(services: [direct_service.TodoService()]);
   await server.serve(port: listenPort ?? port);
 
   stdout.writeln('Server listening on port ${server.port}...');

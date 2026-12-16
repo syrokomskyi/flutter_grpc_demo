@@ -10,15 +10,12 @@ void main() {
     final channel = ClientChannel(
       '127.0.0.1',
       port: server.port,
-      options: const ChannelOptions(
-        credentials: ChannelCredentials.insecure(),
-      ),
+      options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
     );
 
     try {
-      final todo = await TodoServiceClient(channel).getTodo(
-        GetTodoByIdRequest(id: 9),
-      );
+      final todo = await TodoServiceClient(channel)
+          .getTodo(GetTodoByIdRequest(id: 9));
 
       expect(todo.id, 9);
       expect(todo.title, 'Title 9');

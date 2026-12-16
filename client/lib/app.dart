@@ -9,10 +9,7 @@ import 'package:share/share.dart';
 typedef TodoFetcher = Future<Todo> Function(GetTodoByIdRequest request);
 
 class App extends StatefulWidget {
-  const App({
-    super.key,
-    this.fetchTodo,
-  });
+  const App({super.key, this.fetchTodo});
 
   /// Optional RPC seam used by tests. Production creates the gRPC stub.
   final TodoFetcher? fetchTodo;
@@ -41,9 +38,7 @@ class _AppState extends State<App> {
     final productionChannel = ClientChannel(
       localHost,
       port: 8080,
-      options: const ChannelOptions(
-        credentials: ChannelCredentials.insecure(),
-      ),
+      options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
     );
     channel = productionChannel;
 
