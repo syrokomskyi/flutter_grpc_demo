@@ -1,7 +1,27 @@
+# Changelog
+
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
+
 ## Unreleased
 
-- Tracked and repaired the server entrypoint, added deterministic component tests, hardened client resource/error handling, pinned dependency constraints, and documented run/verification workflows.
+## 1.0.0
+
+### Changed
+
+- Advanced the demo to the stabilized fleet baseline as part of the fleet-wide major version reset.
+- Mechanically advanced the private client and server artifacts to 1.0.0.
+- Mechanically advanced the already-1.x shared-contract artifact to 2.0.0 under the agreed major-increment rule.
+- Applied the current Flutter tool's Windows scaffold migration in the client so local builds no longer rewrite the runner project.
+- Pinned dependency constraints and documented run/verification workflows.
+
+### Fixed
+
+- Repaired the server entrypoint.
+- Added deterministic component tests.
+- Hardened client resource and error handling.
 
 ## 0.1.0
+
+### Added
 
 - Initial version.

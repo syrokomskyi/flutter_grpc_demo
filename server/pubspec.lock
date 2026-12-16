@@ -47,7 +47,7 @@ packages:
       path: "../../base_server"
       relative: true
     source: path
-    version: "0.1.0"
+    version: "1.0.0"
   bloc:
     dependency: transitive
     description:
@@ -134,7 +134,7 @@ packages:
       path: "../../dart_helpers"
       relative: true
     source: path
-    version: "0.1.0"
+    version: "1.0.0"
   dartx:
     dependency: transitive
     description:
@@ -381,7 +381,7 @@ packages:
       path: "../share"
       relative: true
     source: path
-    version: "1.0.0"
+    version: "2.0.0"
   shelf:
     dependency: transitive
     description:

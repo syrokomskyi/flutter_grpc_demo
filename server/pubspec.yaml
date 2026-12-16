@@ -1,6 +1,6 @@
 name: server
 description: Demo gRPC server with direct and BaseServer service implementations.
-version: 0.1.0
+version: 1.0.0
 publish_to: none
 
 environment:
